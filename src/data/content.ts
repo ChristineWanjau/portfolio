@@ -140,7 +140,16 @@ export const projects = [
 ];
 
 export const blog = {
-  tagline: "Writing on AI engineering — launching soon",
-  text: "Notes on LLM evaluation, RAG, and shipping AI features to production. First posts coming soon.",
+  tagline: "Writing on AI engineering",
+  text: "Notes on building LLM agents, RAG and shipping AI to production.",
+  posts: [
+    {
+      title: "Don't Hire a Smarter Intern. Build a Better Office. Why LLM agents need LangChain, LangGraph and LangSmith",
+      url: "https://dev.to/christinewanjau/dont-hire-a-smarter-intern-build-a-better-office-why-llm-agents-need-langchain-langgraph-and-3om7",
+      date: "Nov 30, 2026",
+      venue: "DEV",
+      summary: "What each tool solves in a local research agent: structured output and tools, a graph with human approval and checkpoints, and traces that show where a run went wrong.",
+    },
+  ],
 };
 export const blogPainting = { src: "/art/almond-blossoms.jpg", title: "Almond Blossoms", year: "1890" };

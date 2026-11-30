@@ -14,7 +14,7 @@ const sections = [
   { slug: "community", title: "Community & Mentorship", caption: "Two-time mentor, and more", painting: communityPainting,
     teaser: community.map((c) => c.org).join(" · ") },
   { slug: "blog", title: "Blog", caption: blog.tagline, painting: blogPainting,
-    teaser: blog.text },
+    teaser: "Why LLM agents need LangChain, LangGraph and LangSmith" },
 ];
 const alt = (p: { title: string; year: string }) => `${p.title}, Vincent van Gogh, ${p.year}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -150,11 +150,17 @@ const img = (src: string) => `${base}${src}`;
 
     <article class="masterpiece" data-slug="blog" hidden>
       <figure class="canvas"><img src={img(blogPainting.src)} alt={alt(blogPainting)} loading="lazy" /><figcaption>{blogPainting.title}, Van Gogh, {blogPainting.year}</figcaption></figure>
-      <div class="notes empty">
+      <div class="notes">
         <p class="hand kicker">new growth</p>
         <h2>Blog</h2>
-        <p class="para">{blog.tagline}</p>
         <p class="para">{blog.text}</p>
+        {blog.posts.map((post) => (
+          <section class="role">
+            <h3><a href={post.url} target="_blank" rel="noopener">{post.title} ↗</a></h3>
+            <p class="dates">{post.venue} · {post.date}</p>
+            <p>{post.summary}</p>
+          </section>
+        ))}
       </div>
     </article>
   </div>
